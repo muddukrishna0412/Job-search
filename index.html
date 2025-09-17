@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Job Search Platform - Dark Village Night</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: Arial, sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background village night image - dark */
+  body::before {
+    content: "";
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+    filter: brightness(0.3) contrast(1.2);
+    z-index: -3;
+  }
+
+  /* Dark overlay for moody effect */
+  body::after {
+    content: "";
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,20,0.7);
+    z-index: -2;
+  }
+
+  /* Moon */
+  .moon {
+    position: fixed;
+    top: 8%;
+    right: 10%;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle at 30% 30%, #f9f9f9, #b6c6d9 80%);
+    border-radius: 50%;
+    box-shadow:
+      0 0 30px 10px rgba(255, 255, 255, 0.6),
+      inset -10px -10px 20px rgba(255, 255, 255, 0.8);
+    z-index: 5;
+  }
+
+  /* Container form */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(0,0,0,0.85);
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(106, 17, 203, 0.8);
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+  }
+
+  h1 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  input[type=text],
+  input[type=email],
+  input[type=url],
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 5px;
+    border: none;
+    margin-bottom: 20px;
+    background-color: #222;
+    color: white;
+    font-size: 1rem;
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+  input[type=text]:hover,
+  input[type=email]:hover,
+  input[type=url]:hover,
+  select:hover {
+    background-color: #333;
+    border: 1px solid #6a11cb;
+  }
+
+  input[type=submit] {
+    background-color: #6a11cb;
+    border: none;
+    padding: 14px;
+    color: white;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+  input[type=submit]:hover {
+    background-color: #2575fc;
+  }
+
+  /* Profile Display */
+  .profile-display {
+    margin-top: 30px;
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border-radius: 8px;
+    color: #222;
+    display: none;
+  }
+  .profile-display h2 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .profile-details p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+  }
+  .profile-details a {
+    color: #2575fc;
+    text-decoration: none;
+  }
+  .profile-details a:hover {
+    color: #6a11cb;
+  }
+
+  /* RAIN EFFECT */
+  .rain {
+    pointer-events: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 7;
+  }
+  .raindrop {
+    position: absolute;
+    bottom: 100%;
+    width: 2px;
+    height: 15px;
+    background: linear-gradient(white, rgba(255,255,255,0));
+    opacity: 0.6;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  /* THUNDER EFFECT */
+  .thunder {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9;
+  }
+</style>
+</head>
+<body>
+
+  <div class="moon"></div>
+
+  <div class="rain" id="rain"></div>
+  <div class="thunder" id="thunder"></div>
+
+  <div class="container">
+    <h1>Job Seeker Profile</h1>
+    <form id="profile-form">
+      <label for="name">Name</label>
+      <input type="text" id="name" required />
+      <label for="gender">Gender</label>
+      <select id="gender" required>
+        <option value="" disabled selected>Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+      <label for="email">Email ID</label>
+      <input type="email" id="email" required />
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" required />
+      <label for="github">GitHub ID</label>
+      <input type="text" id="github" required />
+      <label for="linkedin">LinkedIn URL</label>
+      <input type="url" id="linkedin" required />
+      <input type="submit" value="Submit" />
+    </form>
+
+    <div class="profile-display" id="profile-display">
+      <h2>Profile Details</h2>
+      <div class="profile-details" id="profile-details"></div>
+    </div>
+  </div>
+
+<script>
+  // Create rain drops dynamically
+  const rainContainer = document.getElementById('rain');
+
+  function createRainDrops() {
+    const numberOfDrops = 150;
+    for (let i = 0; i < numberOfDrops; i++) {
+      const drop = document.createElement('div');
+      drop.classList.add('raindrop');
+      drop.style.left = Math.random() * 100 + 'vw';
+      drop.style.animationDuration = (Math.random() * 0.8 + 0.8) + 's';
+      drop.style.animationDelay = (Math.random() * 5) + 's';
+      drop.style.height = (10 + Math.random() * 20) + 'px';
+      drop.style.opacity = 0.3 + Math.random() * 0.7;
+      rainContainer.appendChild(drop);
+    }
+  }
+  createRainDrops();
+
+  // Thunder flash effect
+  const thunder = document.getElementById('thunder');
+
+  function thunderFlash() {
+    const delay = Math.random() * 8000 + 3000; // 3s to 11s
+
+    thunder.style.animation = 'none';
+    thunder.style.opacity = 0;
+
+    setTimeout(() => {
+      thunder.style.transition = 'opacity 0.1s ease-in';
+      thunder.style.opacity = 0.9;
+      setTimeout(() => {
+        thunder.style.transition = 'opacity 0.5s ease-out';
+        thunder.style.opacity = 0;
+      }, 150);
+    }, delay);
+
+    setTimeout(thunderFlash, delay + 500);
+  }
+  thunderFlash();
+
+  // Form submission display
+  document.getElementById('profile-form').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const gender = document.getElementById('gender').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const github = document.getElementById('github').value;
+    const linkedin = document.getElementById('linkedin').value;
+
+    const profileDisplay = document.getElementById('profile-display');
+    const profileDetails = document.getElementById('profile-details');
+
+    profileDetails.innerHTML = `
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Gender:</strong> ${gender}</p>
+      <p><strong>Email ID:</strong> ${email}</p>
+      <p><strong>Phone Number:</strong> ${phone}</p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/${github}" target="_blank" rel="noopener">${github}</a></p>
+      <p><strong>LinkedIn:</strong> <a href="${linkedin}" target="_blank" rel="noopener">${linkedin}</a></p>
+    `;
+
+    profileDisplay.style.display = 'block';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
